@@ -1,5 +1,41 @@
 # @zag-js/tree-view
 
+## 2.0.0-next.5
+
+### Patch Changes
+
+- [`08bdde4`](https://github.com/chakra-ui/zag/commit/08bdde4536ec6dc148b97fade03b1e6606785fad) Thanks
+  [@segunadebayo](https://github.com/segunadebayo)! - - Add `getTreeCheckedStates` and `toggleTreeChecked` to compute
+  checked states in one pass.
+  - Speed up large trees: on 10k nodes, checked state drops from ~450ms to ~4ms per render, and rendering and keyboard
+    navigation get 3–5x faster.
+
+- [#3648](https://github.com/chakra-ui/zag/pull/3648)
+  [`1e1b2db`](https://github.com/chakra-ui/zag/commit/1e1b2dbc8695ee0e6e1225068bc4d1ee5b6b906c) Thanks
+  [@github-actions](https://github.com/apps/github-actions)! - - Fix `getNodeState` recomputing a node's state for every
+  part of that node. It now computes once per node per render.
+
+- [`08bdde4`](https://github.com/chakra-ui/zag/commit/08bdde4536ec6dc148b97fade03b1e6606785fad) Thanks
+  [@segunadebayo](https://github.com/segunadebayo)! - - Replace `new TreeCollection(options)` with
+  `createTreeCollection(options)`. `TreeCollection` is now a type only.
+  - Speed up tree view by reusing visible rows and checked states until the collection or expanded values change.
+  - Treat the array from `getVisibleNodes()` as read-only. It is now shared between calls.
+  - Fix a finished or canceled rename refocusing the input.
+- Updated dependencies [[`4c6aa02`](https://github.com/chakra-ui/zag/commit/4c6aa02e42f6df3515731a91a7e8769c4bee6c87),
+  [`3cd66e2`](https://github.com/chakra-ui/zag/commit/3cd66e2b3685b9a1353d69ce018a7c45fc0e876f),
+  [`f5243b2`](https://github.com/chakra-ui/zag/commit/f5243b237c987ac391762dd0af4909a7158211d1),
+  [`08bdde4`](https://github.com/chakra-ui/zag/commit/08bdde4536ec6dc148b97fade03b1e6606785fad),
+  [`3cd66e2`](https://github.com/chakra-ui/zag/commit/3cd66e2b3685b9a1353d69ce018a7c45fc0e876f),
+  [`08bdde4`](https://github.com/chakra-ui/zag/commit/08bdde4536ec6dc148b97fade03b1e6606785fad),
+  [`08bdde4`](https://github.com/chakra-ui/zag/commit/08bdde4536ec6dc148b97fade03b1e6606785fad),
+  [`3cd66e2`](https://github.com/chakra-ui/zag/commit/3cd66e2b3685b9a1353d69ce018a7c45fc0e876f)]:
+  - @zag-js/types@2.0.0-next.5
+  - @zag-js/dom-query@2.0.0-next.5
+  - @zag-js/collection@2.0.0-next.5
+  - @zag-js/utils@2.0.0-next.5
+  - @zag-js/core@2.0.0-next.5
+  - @zag-js/anatomy@2.0.0-next.5
+
 ## 2.0.0-next.4
 
 ### Patch Changes

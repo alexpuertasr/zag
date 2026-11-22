@@ -1,5 +1,13 @@
 # @zag-js/async-list
 
+## 2.0.0-next.5
+
+### Patch Changes
+
+- Updated dependencies [[`3cd66e2`](https://github.com/chakra-ui/zag/commit/3cd66e2b3685b9a1353d69ce018a7c45fc0e876f)]:
+  - @zag-js/utils@2.0.0-next.5
+  - @zag-js/core@2.0.0-next.5
+
 ## 2.0.0-next.4
 
 ### Patch Changes

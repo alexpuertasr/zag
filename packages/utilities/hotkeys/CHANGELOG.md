@@ -1,5 +1,18 @@
 # @zag-js/hotkeys
 
+## 2.0.0-next.5
+
+### Patch Changes
+
+- [#3687](https://github.com/chakra-ui/zag/pull/3687)
+  [`976e5f5`](https://github.com/chakra-ui/zag/commit/976e5f5d89f6fd6513e7ce409defc23f48049d39) Thanks
+  [@segunadebayo](https://github.com/segunadebayo)! - Fix `store.subscribe` never firing for selectors that return
+  `pressedKeys`, `pressedCodes`, `activeScopes` or `commands`. The store now replaces these collections when they change
+  instead of mutating them in place.
+- Updated dependencies [[`3cd66e2`](https://github.com/chakra-ui/zag/commit/3cd66e2b3685b9a1353d69ce018a7c45fc0e876f),
+  [`f5243b2`](https://github.com/chakra-ui/zag/commit/f5243b237c987ac391762dd0af4909a7158211d1)]:
+  - @zag-js/dom-query@2.0.0-next.5
+
 ## 2.0.0-next.4
 
 ### Patch Changes

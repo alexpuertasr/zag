@@ -1,5 +1,124 @@
 # @zag-js/combobox
 
+## 2.0.0-next.5
+
+### Major Changes
+
+- [`3cd66e2`](https://github.com/chakra-ui/zag/commit/3cd66e2b3685b9a1353d69ce018a7c45fc0e876f) Thanks
+  [@segunadebayo](https://github.com/segunadebayo)! - - **Breaking:** Replace `inputBehavior` with `autoHighlight`.
+  Inline completion (`inputBehavior: "autocomplete"`) moves to `@zag-js/autocomplete`.
+
+  ```diff
+  - inputBehavior: "autohighlight",
+  + autoHighlight: true,
+  ```
+
+  - **Breaking:** Remove `alwaysSubmitOnEnter`. Use `@zag-js/autocomplete` for search fields that submit on Enter.
+
+  - Add `getSeparatorProps` to separate groups of items.
+
+  - Add a create option with `onCreate` and `getCreateItemProps`. It shows when the text matches no item and selects the
+    value `onCreate` returns. Return a Promise to create on a server.
+
+  - Add chips for `multiple` with `getChipGroupProps`, `getChipProps` and `getChipDeleteTriggerProps`. The arrow keys
+    move between chips, Backspace and Delete remove them (from an empty input, the first Backspace focuses the last
+    chip), deletions are announced, and `onValueChange` reports `"chip-delete"`.
+
+  - Fix a value selected before its item is in the collection never resolving its label once the item arrives.
+
+  - Add a select-all option for `multiple` with `getSelectAllProps` and `getSelectAllState`. It comes first in keyboard
+    order, toggles every selectable item that matches the text, and reads as checked, unchecked or mixed. Add
+    `selectAll()` to the API.
+
+  - Render the select-all and create options with the item part, marked `data-type="select-all"` and
+    `data-type="create"`; regular items get `data-type="item"`.
+
+  - Fix Tab stopping on a scrolling list instead of leaving the field.
+
+  - **Breaking:** Clear a single selection when its text is emptied. `Escape` brings it back while the list is open.
+    `onValueChange` reports `"input-clear"` and `"escape-key"`.
+
+  - Fix `Escape` needing a second press to restore the chosen label over typed text.
+
+  - Fix `Enter` submitting the form in Vue when the typed text would be rejected.
+
+- [#3648](https://github.com/chakra-ui/zag/pull/3648)
+  [`25997cd`](https://github.com/chakra-ui/zag/commit/25997cdbd517c700e3a58e91be578d9e0f8ae0d4) Thanks
+  [@github-actions](https://github.com/apps/github-actions)! - - Add `getHiddenInputProps` to submit the selected value
+  in forms. With `multiple`, render one per item in `value`.
+
+  The form now submits the item's value instead of its label, and `name` and `form` move from the input to the hidden
+  input.
+
+  ```diff
+    <input {...api.getInputProps()} />
+  + <input {...api.getHiddenInputProps()} />
+  ```
+
+### Minor Changes
+
+- [#3648](https://github.com/chakra-ui/zag/pull/3648)
+  [`2d136e2`](https://github.com/chakra-ui/zag/commit/2d136e2ba94f56f7cb3e6782530e167ea758eae4) Thanks
+  [@github-actions](https://github.com/apps/github-actions)! - - Add Page Up and Page Down to move the highlight by
+  `pageSize` items (default `10`), clamped at the ends. Virtualized lists scroll to reach items that are not rendered.
+
+### Patch Changes
+
+- [#3641](https://github.com/chakra-ui/zag/pull/3641)
+  [`1da747d`](https://github.com/chakra-ui/zag/commit/1da747dbc9a6de1c718423242e39912fd7a5eedc) Thanks
+  [@segunadebayo](https://github.com/segunadebayo)! - - **Combobox**: Fix a controlled `inputValue` that rejects or
+  transforms an edit. The input now shows the controlled value and keeps the caret in place. Pair `inputValue` with
+  `onInputValueChange`, or use `defaultInputValue` to set only the initial value.
+
+  - **Combobox**: Fix IME composition committing the input value before the text is confirmed.
+
+  - **Editable**: Fix IME composition committing the value before the text is confirmed.
+
+- [#3648](https://github.com/chakra-ui/zag/pull/3648)
+  [`a62dadf`](https://github.com/chakra-ui/zag/commit/a62dadf5f592a9723b40e0ede5a4629aa0f693d6) Thanks
+  [@github-actions](https://github.com/apps/github-actions)! - - Center the highlighted item when the list opens,
+  matching select. Keyboard navigation still scrolls to the nearest edge.
+
+- [`08bdde4`](https://github.com/chakra-ui/zag/commit/08bdde4536ec6dc148b97fade03b1e6606785fad) Thanks
+  [@segunadebayo](https://github.com/segunadebayo)! - - Replace `new ListCollection`, `new GridCollection` and
+  `new PageListCollection` with `createListCollection`, `createGridCollection` and `createPageListCollection`. The class
+  names are now types only.
+  - Add `getSelectAllCoverage`, `selectAllValues` and `toggleSelectAll`.
+  - Speed up list collections: creating one is up to 100x faster, `toString()` is cached, and filtering, `remove`,
+    `moveBefore`, `moveAfter` and `getValueRange` run 3–70x faster on large lists. `filePathToTree` is about 50x faster
+    for large folders.
+  - Fix `moveBefore` and `moveAfter` corrupting the list when a moved value isn't in the collection.
+  - Fix `Selection.canSelect` allowing disabled items.
+  - Fix `GridCollection.getRows()` keeping the old layout after `columnCount` changes.
+
+- [`08bdde4`](https://github.com/chakra-ui/zag/commit/08bdde4536ec6dc148b97fade03b1e6606785fad) Thanks
+  [@segunadebayo](https://github.com/segunadebayo)! - - Speed up rendering large lists with many selected items: item
+  and select-all state are computed once per render. With 10k items all selected, a render drops from ~465ms to ~3ms.
+
+- [#3648](https://github.com/chakra-ui/zag/pull/3648)
+  [`3233e87`](https://github.com/chakra-ui/zag/commit/3233e87557747c2eaa5d550bbe7e0d1cf996b099) Thanks
+  [@github-actions](https://github.com/apps/github-actions)! - - Add a `highlightedItem` translation for the option
+  announced on highlight. Return an empty string to disable it.
+- Updated dependencies [[`4c6aa02`](https://github.com/chakra-ui/zag/commit/4c6aa02e42f6df3515731a91a7e8769c4bee6c87),
+  [`3cd66e2`](https://github.com/chakra-ui/zag/commit/3cd66e2b3685b9a1353d69ce018a7c45fc0e876f),
+  [`f5243b2`](https://github.com/chakra-ui/zag/commit/f5243b237c987ac391762dd0af4909a7158211d1),
+  [`08bdde4`](https://github.com/chakra-ui/zag/commit/08bdde4536ec6dc148b97fade03b1e6606785fad),
+  [`ac2e470`](https://github.com/chakra-ui/zag/commit/ac2e47021ce55773fd9399a18c87b6c4ff275573),
+  [`3cd66e2`](https://github.com/chakra-ui/zag/commit/3cd66e2b3685b9a1353d69ce018a7c45fc0e876f),
+  [`08bdde4`](https://github.com/chakra-ui/zag/commit/08bdde4536ec6dc148b97fade03b1e6606785fad),
+  [`08bdde4`](https://github.com/chakra-ui/zag/commit/08bdde4536ec6dc148b97fade03b1e6606785fad),
+  [`3cd66e2`](https://github.com/chakra-ui/zag/commit/3cd66e2b3685b9a1353d69ce018a7c45fc0e876f)]:
+  - @zag-js/types@2.0.0-next.5
+  - @zag-js/dom-query@2.0.0-next.5
+  - @zag-js/collection@2.0.0-next.5
+  - @zag-js/live-region@2.0.0-next.5
+  - @zag-js/utils@2.0.0-next.5
+  - @zag-js/core@2.0.0-next.5
+  - @zag-js/dismissable@2.0.0-next.5
+  - @zag-js/focus-visible@2.0.0-next.5
+  - @zag-js/popper@2.0.0-next.5
+  - @zag-js/anatomy@2.0.0-next.5
+
 ## 2.0.0-next.4
 
 ### Major Changes

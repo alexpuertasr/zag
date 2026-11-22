@@ -1,5 +1,31 @@
 # @zag-js/field
 
+## 2.0.0-next.5
+
+### Patch Changes
+
+- [#3684](https://github.com/chakra-ui/zag/pull/3684)
+  [`efd043c`](https://github.com/chakra-ui/zag/commit/efd043c2d6175ad6ab2e4e752407c8534c7a22b6) Thanks
+  [@segunadebayo](https://github.com/segunadebayo)! - - Fix a control rendered without `item` taking the targeted item's
+  id when `target` is set, which gave two controls the same id.
+  - Fix `ids.control` combined with `target` pointing the label at an id no control had. `ids.control` now names the
+    targeted item's control.
+
+- [#3685](https://github.com/chakra-ui/zag/pull/3685)
+  [`580a171`](https://github.com/chakra-ui/zag/commit/580a171914dcf5e7a193390f384fa5bb4eb6e26b) Thanks
+  [@segunadebayo](https://github.com/segunadebayo)! - - Fix error text shown or hidden within a frame of mount not being
+  picked up, which left it out of the control's `aria-describedby`.
+  - Fix text parts that render after the machine starts not being tracked until another change happened inside the root.
+- Updated dependencies [[`4c6aa02`](https://github.com/chakra-ui/zag/commit/4c6aa02e42f6df3515731a91a7e8769c4bee6c87),
+  [`3cd66e2`](https://github.com/chakra-ui/zag/commit/3cd66e2b3685b9a1353d69ce018a7c45fc0e876f),
+  [`f5243b2`](https://github.com/chakra-ui/zag/commit/f5243b237c987ac391762dd0af4909a7158211d1),
+  [`3cd66e2`](https://github.com/chakra-ui/zag/commit/3cd66e2b3685b9a1353d69ce018a7c45fc0e876f)]:
+  - @zag-js/types@2.0.0-next.5
+  - @zag-js/dom-query@2.0.0-next.5
+  - @zag-js/utils@2.0.0-next.5
+  - @zag-js/core@2.0.0-next.5
+  - @zag-js/anatomy@2.0.0-next.5
+
 ## 2.0.0-next.4
 
 ### Minor Changes

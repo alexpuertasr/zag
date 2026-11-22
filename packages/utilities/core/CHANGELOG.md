@@ -1,5 +1,12 @@
 # @zag-js/utils
 
+## 2.0.0-next.5
+
+### Minor Changes
+
+- [`3cd66e2`](https://github.com/chakra-ui/zag/commit/3cd66e2b3685b9a1353d69ce018a7c45fc0e876f) Thanks
+  [@segunadebayo](https://github.com/segunadebayo)! - - Add `isPromiseLike`.
+
 ## 2.0.0-next.4
 
 No changes in this release.

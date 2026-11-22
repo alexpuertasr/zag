@@ -1,5 +1,55 @@
 # @zag-js/collection
 
+## 2.0.0-next.5
+
+### Major Changes
+
+- [`08bdde4`](https://github.com/chakra-ui/zag/commit/08bdde4536ec6dc148b97fade03b1e6606785fad) Thanks
+  [@segunadebayo](https://github.com/segunadebayo)! - - Replace `new ListCollection`, `new GridCollection` and
+  `new PageListCollection` with `createListCollection`, `createGridCollection` and `createPageListCollection`. The class
+  names are now types only.
+  - Add `getSelectAllCoverage`, `selectAllValues` and `toggleSelectAll`.
+  - Speed up list collections: creating one is up to 100x faster, `toString()` is cached, and filtering, `remove`,
+    `moveBefore`, `moveAfter` and `getValueRange` run 3–70x faster on large lists. `filePathToTree` is about 50x faster
+    for large folders.
+  - Fix `moveBefore` and `moveAfter` corrupting the list when a moved value isn't in the collection.
+  - Fix `Selection.canSelect` allowing disabled items.
+  - Fix `GridCollection.getRows()` keeping the old layout after `columnCount` changes.
+
+- [`08bdde4`](https://github.com/chakra-ui/zag/commit/08bdde4536ec6dc148b97fade03b1e6606785fad) Thanks
+  [@segunadebayo](https://github.com/segunadebayo)! - - Replace `new TreeCollection(options)` with
+  `createTreeCollection(options)`. `TreeCollection` is now a type only.
+  - Speed up tree view by reusing visible rows and checked states until the collection or expanded values change.
+  - Treat the array from `getVisibleNodes()` as read-only. It is now shared between calls.
+  - Fix a finished or canceled rename refocusing the input.
+
+### Minor Changes
+
+- [`3cd66e2`](https://github.com/chakra-ui/zag/commit/3cd66e2b3685b9a1353d69ce018a7c45fc0e876f) Thanks
+  [@segunadebayo](https://github.com/segunadebayo)! - - Add a select-all option for `multiple` with `getSelectAllProps`
+  and `getSelectAllState`. Render it first in the list: the keyboard reaches it before the items, it selects every
+  enabled item or unselects them all, and it reads as checked, unchecked or mixed. It renders with the item part and
+  `data-type="select-all"`; regular items get `data-type="item"`.
+
+  - Add `getEnabledValues()` and `navigate({ before, after })` to `ListCollection`. `navigate` walks extra values, such
+    as a select-all option, before and after the items.
+
+  - Fix `selectAll()` and `Ctrl/Cmd+A` selecting disabled items.
+
+  - Scroll the items' own scrolling element when it sits inside the select list, so a select-all option above it stays
+    in view.
+
+- [`08bdde4`](https://github.com/chakra-ui/zag/commit/08bdde4536ec6dc148b97fade03b1e6606785fad) Thanks
+  [@segunadebayo](https://github.com/segunadebayo)! - - Add `getTreeCheckedStates` and `toggleTreeChecked` to compute
+  checked states in one pass.
+  - Speed up large trees: on 10k nodes, checked state drops from ~450ms to ~4ms per render, and rendering and keyboard
+    navigation get 3–5x faster.
+
+### Patch Changes
+
+- Updated dependencies [[`3cd66e2`](https://github.com/chakra-ui/zag/commit/3cd66e2b3685b9a1353d69ce018a7c45fc0e876f)]:
+  - @zag-js/utils@2.0.0-next.5
+
 ## 2.0.0-next.4
 
 ### Minor Changes

@@ -1,5 +1,65 @@
 # @zag-js/select
 
+## 2.0.0-next.5
+
+### Minor Changes
+
+- [#3648](https://github.com/chakra-ui/zag/pull/3648)
+  [`2d136e2`](https://github.com/chakra-ui/zag/commit/2d136e2ba94f56f7cb3e6782530e167ea758eae4) Thanks
+  [@github-actions](https://github.com/apps/github-actions)! - - Add Page Up and Page Down to move the highlight by
+  `pageSize` items (default `10`), clamped at the ends. Virtualized lists scroll to reach items that are not rendered.
+
+- [`3cd66e2`](https://github.com/chakra-ui/zag/commit/3cd66e2b3685b9a1353d69ce018a7c45fc0e876f) Thanks
+  [@segunadebayo](https://github.com/segunadebayo)! - - Add a select-all option for `multiple` with `getSelectAllProps`
+  and `getSelectAllState`. Render it first in the list: the keyboard reaches it before the items, it selects every
+  enabled item or unselects them all, and it reads as checked, unchecked or mixed. It renders with the item part and
+  `data-type="select-all"`; regular items get `data-type="item"`.
+
+  - Add `getEnabledValues()` and `navigate({ before, after })` to `ListCollection`. `navigate` walks extra values, such
+    as a select-all option, before and after the items.
+
+  - Fix `selectAll()` and `Ctrl/Cmd+A` selecting disabled items.
+
+  - Scroll the items' own scrolling element when it sits inside the select list, so a select-all option above it stays
+    in view.
+
+### Patch Changes
+
+- [`08bdde4`](https://github.com/chakra-ui/zag/commit/08bdde4536ec6dc148b97fade03b1e6606785fad) Thanks
+  [@segunadebayo](https://github.com/segunadebayo)! - - Replace `new ListCollection`, `new GridCollection` and
+  `new PageListCollection` with `createListCollection`, `createGridCollection` and `createPageListCollection`. The class
+  names are now types only.
+  - Add `getSelectAllCoverage`, `selectAllValues` and `toggleSelectAll`.
+  - Speed up list collections: creating one is up to 100x faster, `toString()` is cached, and filtering, `remove`,
+    `moveBefore`, `moveAfter` and `getValueRange` run 3–70x faster on large lists. `filePathToTree` is about 50x faster
+    for large folders.
+  - Fix `moveBefore` and `moveAfter` corrupting the list when a moved value isn't in the collection.
+  - Fix `Selection.canSelect` allowing disabled items.
+  - Fix `GridCollection.getRows()` keeping the old layout after `columnCount` changes.
+
+- [`08bdde4`](https://github.com/chakra-ui/zag/commit/08bdde4536ec6dc148b97fade03b1e6606785fad) Thanks
+  [@segunadebayo](https://github.com/segunadebayo)! - - Speed up rendering large lists with many selected items: item
+  and select-all state are computed once per render. With 10k items all selected, a render drops from ~465ms to ~3ms.
+- Updated dependencies [[`4c6aa02`](https://github.com/chakra-ui/zag/commit/4c6aa02e42f6df3515731a91a7e8769c4bee6c87),
+  [`3cd66e2`](https://github.com/chakra-ui/zag/commit/3cd66e2b3685b9a1353d69ce018a7c45fc0e876f),
+  [`f5243b2`](https://github.com/chakra-ui/zag/commit/f5243b237c987ac391762dd0af4909a7158211d1),
+  [`08bdde4`](https://github.com/chakra-ui/zag/commit/08bdde4536ec6dc148b97fade03b1e6606785fad),
+  [`ac2e470`](https://github.com/chakra-ui/zag/commit/ac2e47021ce55773fd9399a18c87b6c4ff275573),
+  [`3cd66e2`](https://github.com/chakra-ui/zag/commit/3cd66e2b3685b9a1353d69ce018a7c45fc0e876f),
+  [`08bdde4`](https://github.com/chakra-ui/zag/commit/08bdde4536ec6dc148b97fade03b1e6606785fad),
+  [`08bdde4`](https://github.com/chakra-ui/zag/commit/08bdde4536ec6dc148b97fade03b1e6606785fad),
+  [`3cd66e2`](https://github.com/chakra-ui/zag/commit/3cd66e2b3685b9a1353d69ce018a7c45fc0e876f)]:
+  - @zag-js/types@2.0.0-next.5
+  - @zag-js/dom-query@2.0.0-next.5
+  - @zag-js/collection@2.0.0-next.5
+  - @zag-js/live-region@2.0.0-next.5
+  - @zag-js/utils@2.0.0-next.5
+  - @zag-js/core@2.0.0-next.5
+  - @zag-js/dismissable@2.0.0-next.5
+  - @zag-js/focus-visible@2.0.0-next.5
+  - @zag-js/popper@2.0.0-next.5
+  - @zag-js/anatomy@2.0.0-next.5
+
 ## 2.0.0-next.4
 
 ### Major Changes
